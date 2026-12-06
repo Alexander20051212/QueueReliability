@@ -9,8 +9,13 @@
 
   <ItemGroup>
     <Folder Include="docs\" />
-    <Folder Include="data\" />
     <Folder Include="src\Services\" />
   </ItemGroup>
+
+	<ItemGroup>
+		<None Update="data\**\*.csv">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
 
 </Project>
