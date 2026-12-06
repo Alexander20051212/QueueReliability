@@ -9,7 +9,6 @@
 
   <ItemGroup>
     <Folder Include="docs\" />
-    <Folder Include="src\Services\" />
   </ItemGroup>
 
 	<ItemGroup>
