@@ -63,6 +63,32 @@ public class QueueCalculationService
     }
 
     /// <summary>
+    /// Рассчитывает вероятность ожидания заявки дольше заданного дедлайна.
+    /// </summary>
+    public double ProbabilityWaitingLongerThanDeadline(
+        double lambda,
+        double mu,
+        int channels,
+        double deadlineSeconds)
+    {
+        if (deadlineSeconds < 0)
+        {
+            throw new ArgumentException(
+                "Время ожидания не может быть отрицательным.");
+        }
+
+        // Получаем характеристики многоканальной системы.
+        MmnMetrics metrics = MmNMetrics(lambda, mu, channels);
+
+        // Рассчитываем вероятность превышения дедлайна.
+        double probability =
+            metrics.ProbabilityWaiting *
+            Math.Exp(-(channels * mu - lambda) * deadlineSeconds);
+
+        return probability;
+    }
+
+    /// <summary>
     /// Рассчитывает вероятность ожидания заявки по формуле Эрланга C.
     /// </summary>
     public double ErlangC(double lambda, double mu, int channels)
